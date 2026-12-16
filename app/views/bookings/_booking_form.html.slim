@@ -5,4 +5,6 @@
   = render "bookings/stay", f: f
   = f.label :status, "Статус"
   = f.select :status, [["Ожидает", "pending"], ["Подтверждено", "confirmed"]]
+  = f.label :document, "Документ к бронированию"
+  = f.file_field :document
   = f.submit "Сохранить"

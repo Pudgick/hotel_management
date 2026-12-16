@@ -56,6 +56,6 @@ class RoomsController < ApplicationController
   end
 
   def room_params
-    params.require(:room).permit(:number, :room_type, :capacity, :price_per_night)
+    params.require(:room).permit(:number, :room_type, :capacity, :price_per_night, photos: [])
   end
 end
