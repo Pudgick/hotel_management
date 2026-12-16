@@ -1,0 +1,5 @@
+source "https://rubygems.org"
+gem "rails", "7.1.6"
+gem "pg", "~> 1.6"
+gem "puma", "~> 6.4"
+gem "sprockets-rails"
