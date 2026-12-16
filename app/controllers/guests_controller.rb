@@ -1,4 +1,5 @@
 class GuestsController < ApplicationController
+  before_action :admin_only
   before_action :set_guest, only: %i[show edit update destroy]
 
   def index

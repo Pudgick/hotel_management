@@ -2,6 +2,7 @@ h1 Бронирование № #{@booking.id}
 p #{@booking.guest.name} · Номер #{@booking.room.number}
 p #{@booking.check_in} — #{@booking.check_out} · #{@booking.status}
 h2 Итого #{money(@booking.total)}
-.d-flex.gap-3.align-items-center.my-3
-  = link_to "Изменить", edit_booking_path(@booking)
-  = button_to "Удалить", @booking, method: :delete, form: { data: { turbo_confirm: "Удалить запись?" } }
+- if current_user.admin?
+  .d-flex.gap-3.align-items-center.my-3
+    = link_to "Изменить", edit_booking_path(@booking)
+    = button_to "Удалить", @booking, method: :delete, form: { data: { turbo_confirm: "Удалить запись?" } }

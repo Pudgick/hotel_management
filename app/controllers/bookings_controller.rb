@@ -1,8 +1,9 @@
 class BookingsController < ApplicationController
+  before_action :admin_only, except: %i[index show]
   before_action :set_booking, only: %i[show edit update destroy]
 
   def index
-    @bookings = Booking.order(:id)
+    @bookings = visible_bookings.includes(:guest, :room).order(:id)
   end
 
   def show; end
@@ -40,7 +41,7 @@ class BookingsController < ApplicationController
   private
 
   def set_booking
-    @booking = Booking.find(params[:id])
+    @booking = visible_bookings.find(params[:id])
   end
 
   def booking_params
