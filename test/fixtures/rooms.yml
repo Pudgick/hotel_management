@@ -1,0 +1,10 @@
+standard:
+  number: "101"
+  room_type: Стандарт
+  price_per_night: 3200
+  capacity: 2
+suite:
+  number: "102"
+  room_type: Люкс
+  price_per_night: 9000
+  capacity: 4
