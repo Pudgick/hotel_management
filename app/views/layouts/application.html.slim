@@ -6,6 +6,9 @@ html lang="ru"
     = csrf_meta_tags
     = csp_meta_tag
     = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_importmap_tags
+    script src="/vendor/jquery-3.7.1.min.js"
+    script src="/vendor/bootstrap.bundle.min.js"
   body
     header
       nav.container.d-flex.flex-wrap.align-items-center.gap-3.py-3

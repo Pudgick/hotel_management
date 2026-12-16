@@ -1,0 +1,18 @@
+h1 Бронирования
+.table-responsive
+  table.table.table-striped
+    thead
+      tr
+        th Номер
+        th Гость
+        th Заезд
+        th Выезд
+        th Статус
+    tbody
+      - @bookings.each do |booking|
+        tr
+          td = booking.room.number
+          td = booking.guest.name
+          td = booking.check_in
+          td = booking.check_out
+          td = booking.status
