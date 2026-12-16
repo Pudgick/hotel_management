@@ -1,0 +1,19 @@
+doctype html
+html lang="ru"
+  head
+    title Север | Управление отелем
+    meta name="viewport" content="width=device-width, initial-scale=1"
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+  body
+    header
+      nav.container.d-flex.flex-wrap.align-items-center.gap-3.py-3
+        = link_to "◆ Север", root_path, class: "brand me-auto"
+        = render "layouts/nav"
+    main.container.py-4
+      - flash.each do |key, message|
+        .alert.alert-info = message
+      = yield
+    footer.container.py-4.border-top
+      | © #{Date.current.year} Отель «Север»
