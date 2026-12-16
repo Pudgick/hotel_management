@@ -1,0 +1,6 @@
+first:
+  guest: anna
+  room: standard
+  check_in: 2027-01-10
+  check_out: 2027-01-13
+  status: confirmed
