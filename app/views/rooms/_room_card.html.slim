@@ -1,0 +1,7 @@
+.col-md-6.col-lg-4
+  article.panel.h-100
+    small НОМЕР № #{room.number}
+    h2 = room.room_type
+    p Вместимость · #{room.capacity} чел.
+    p #{room.price_per_night} ₽ / ночь
+    = link_to "Подробнее →", room, data: { turbo_frame: "_top" }
