@@ -1,0 +1,12 @@
+book = xlsx_package.workbook
+header = book.styles.add_style(bg_color: "155651", fg_color: "FFFFFF", b: true)
+date = book.styles.add_style(format_code: "dd.mm.yyyy")
+price = book.styles.add_style(format_code: '#,##0.00')
+book.add_worksheet(name: "Бронирования") do |sheet|
+  sheet.add_row ["Номер", "Гость", "Заезд", "Выезд", "Ночей", "Стоимость, ₽"], style: header
+  @bookings.each do |b|
+    sheet.add_row [b.room.number, b.guest.name, b.check_in, b.check_out, b.nights, b.total.to_f],
+      style: [nil, nil, date, date, nil, price]
+  end
+  sheet.column_widths 14, 36, 18, 18, 12, 20
+end

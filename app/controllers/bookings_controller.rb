@@ -38,6 +38,21 @@ class BookingsController < ApplicationController
     end
   end
 
+  def report
+    start_date = Date.iso8601(params[:start_date].to_s)
+    end_date = Date.iso8601(params[:end_date].to_s)
+    raise Date::Error if end_date < start_date
+    @bookings = Booking.includes(:room, :guest).overlapping(start_date, end_date + 1).order(:check_in)
+    response.headers["Content-Disposition"] = 'attachment; filename="bookings.xlsx"'
+  rescue Date::Error
+    redirect_to bookings_path, alert: "Проверьте даты отчёта"
+  end
+
+  def occupancy
+    @counts = Room.left_joins(:bookings).group(:number).order(:number).count("bookings.id")
+    response.headers["Content-Disposition"] = 'attachment; filename="occupancy.xlsx"'
+  end
+
   private
 
   def set_booking
