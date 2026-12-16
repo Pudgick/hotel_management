@@ -4,7 +4,12 @@ Rails.application.routes.draw do
   devise_for :users
   resources :rooms
   resources :guests
-  resources :bookings
+  resources :bookings do
+    collection do
+      get :report, defaults: { format: :xlsx }
+      get :occupancy, defaults: { format: :xlsx }
+    end
+  end
   root "pages#home"
   get "home", to: "pages#home"
   get "about", to: "pages#about"
