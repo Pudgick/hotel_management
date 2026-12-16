@@ -1,0 +1,13 @@
+b = @booking
+docx.font name: "Arial"
+docx.p "ОТЕЛЬ «СЕВЕР»"
+docx.h1 "Подтверждение бронирования № #{b.id}", color: "000000"
+docx.p "Гость: #{b.guest.name}"
+docx.p "Электронная почта: #{b.guest.email}"
+docx.p "Номер #{b.room.number} · #{b.room.room_type}"
+docx.p "Заезд: #{b.check_in.strftime('%d.%m.%Y')}"
+docx.p "Выезд: #{b.check_out.strftime('%d.%m.%Y')}"
+docx.p "Количество ночей: #{b.nights}"
+docx.p "Цена за ночь: #{money(b.room.price_per_night)}"
+docx.p "Стоимость проживания: #{money(b.total)}"
+docx.p "Статус: #{b.status == 'confirmed' ? 'подтверждено' : 'ожидает подтверждения'}"

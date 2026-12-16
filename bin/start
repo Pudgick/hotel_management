@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")/.."
+if command -v rbenv >/dev/null; then
+  eval "$(rbenv init - bash)"
+fi
+if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then
+  echo "Для миниатюр нужен ImageMagick. На macOS выполните brew install imagemagick" >&2
+  exit 1
+fi
+mkdir -p log tmp/pids storage
+bundle check || bundle install
+bin/rails db:prepare
+exec bin/rails server -b 127.0.0.1

@@ -8,3 +8,8 @@ h2 Итого #{money(@booking.total)}
     = button_to "Удалить", @booking, method: :delete, form: { data: { turbo_confirm: "Удалить запись?" } }
 - if @booking.document.attached?
   = link_to "Скачать документ", document_path(@booking), data: { turbo: false }
+.panel.mt-3
+  h2 Документы Word
+  .d-flex.flex-wrap.gap-3
+    = link_to "Подтверждение бронирования", confirmation_booking_path(@booking, format: :docx), data: { turbo: false }
+    = link_to "Счёт на оплату", invoice_booking_path(@booking, format: :docx), data: { turbo: false }
