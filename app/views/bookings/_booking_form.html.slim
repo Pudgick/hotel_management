@@ -2,6 +2,16 @@
   = render "shared/errors", record: @booking
   = f.label :guest_id, "Гость"
   = f.collection_select :guest_id, Guest.order(:name), :id, :name, include_blank: "Выберите гостя"
+  - if @booking.new_record?
+    fieldset.mt-3
+      legend Или создайте нового гостя
+      = f.fields_for :guest, (@booking.guest if @booking.guest&.new_record?) || Guest.new do |guest|
+        = guest.label :name, "ФИО"
+        = guest.text_field :name
+        = guest.label :email, "Электронная почта"
+        = guest.email_field :email
+        = guest.label :phone, "Телефон"
+        = guest.telephone_field :phone
   = render "bookings/stay", f: f
   = f.label :status, "Статус"
   = f.select :status, [["Ожидает", "pending"], ["Подтверждено", "confirmed"]]

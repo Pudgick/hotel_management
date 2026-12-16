@@ -6,4 +6,10 @@
   = f.email_field :email
   = f.label :phone, "Телефон"
   = f.telephone_field :phone
+  h2.mt-4 Бронирования
+  p Ненужные блоки оставьте пустыми.
+  - stays = @guest.bookings.to_a + Array.new(2) { Booking.new }
+  = f.fields_for :bookings, stays do |booking|
+    fieldset
+      = render "bookings/stay", f: booking
   = f.submit "Сохранить"

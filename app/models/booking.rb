@@ -2,6 +2,7 @@ class Booking < ApplicationRecord
   has_one_attached :document
   belongs_to :room
   belongs_to :guest
+  accepts_nested_attributes_for :guest, reject_if: :all_blank
   validates :check_in, :check_out, presence: true
   validates :check_out, comparison: { greater_than: :check_in, message: "должен быть позже заезда" }, if: -> { check_in && check_out }
 
