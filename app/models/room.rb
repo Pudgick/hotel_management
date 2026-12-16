@@ -1,4 +1,5 @@
 class Room < ApplicationRecord
+  has_many_attached :photos
   has_many :bookings, dependent: :restrict_with_error
   validates :number, presence: true, uniqueness: true
   validates :room_type, presence: true

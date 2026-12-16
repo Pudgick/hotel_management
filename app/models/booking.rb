@@ -1,4 +1,5 @@
 class Booking < ApplicationRecord
+  has_one_attached :document
   belongs_to :room
   belongs_to :guest
   validates :check_in, :check_out, presence: true

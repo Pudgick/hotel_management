@@ -1,5 +1,7 @@
 .col-md-6.col-lg-4
   article.panel.h-100
+    - if room.photos.attached?
+      = image_tag photo_path(room.photos.first), class: "photo", alt: room.room_type
     small НОМЕР № #{room.number}
     h2 = room.room_type
     p Вместимость · #{room.capacity} чел.

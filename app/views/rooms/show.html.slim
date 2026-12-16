@@ -1,4 +1,7 @@
 h1 #{@room.room_type} · № #{@room.number}
+.row
+  - @room.photos.each do |photo|
+    .col-md-4 = image_tag photo_path(photo), class: "photo", alt: @room.room_type
 p Вместимость · #{@room.capacity} чел.
 p #{room_price(@room)} / ночь
 = link_to "Все номера", rooms_path

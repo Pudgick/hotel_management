@@ -6,3 +6,5 @@ h2 Итого #{money(@booking.total)}
   .d-flex.gap-3.align-items-center.my-3
     = link_to "Изменить", edit_booking_path(@booking)
     = button_to "Удалить", @booking, method: :delete, form: { data: { turbo_confirm: "Удалить запись?" } }
+- if @booking.document.attached?
+  = link_to "Скачать документ", document_path(@booking), data: { turbo: false }
