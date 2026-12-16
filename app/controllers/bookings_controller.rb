@@ -45,6 +45,6 @@ class BookingsController < ApplicationController
   end
 
   def booking_params
-    params.require(:booking).permit(:room_id, :guest_id, :check_in, :check_out, :status, :document)
+    params.require(:booking).permit(:room_id, :guest_id, :check_in, :check_out, :status, :document, guest_attributes: %i[name email phone])
   end
 end
