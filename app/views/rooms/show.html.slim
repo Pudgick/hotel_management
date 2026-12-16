@@ -1,4 +1,7 @@
 h1 #{@room.room_type} · № #{@room.number}
 p Вместимость · #{@room.capacity} чел.
-p #{@room.price_per_night} ₽ / ночь
+p #{room_price(@room)} / ночь
 = link_to "Все номера", rooms_path
+.d-flex.gap-3.align-items-center.my-3
+  = link_to "Изменить", edit_room_path(@room)
+  = button_to "Удалить", @room, method: :delete, form: { data: { turbo_confirm: "Удалить запись?" } }

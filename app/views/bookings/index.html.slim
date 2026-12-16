@@ -1,18 +1,6 @@
 h1 Бронирования
-.table-responsive
-  table.table.table-striped
-    thead
-      tr
-        th Номер
-        th Гость
-        th Заезд
-        th Выезд
-        th Статус
-    tbody
-      - @bookings.each do |booking|
-        tr
-          td = booking.room.number
-          td = booking.guest.name
-          td = booking.check_in
-          td = booking.check_out
-          td = booking.status
+- @bookings.each do |b|
+  .panel
+    = link_to "№ #{b.id} · #{b.guest.name} · Номер #{b.room.number}", b
+    div #{b.check_in} — #{b.check_out} · #{money(b.total)}
+= link_to "Добавить бронирование", new_booking_path, class: "btn btn-primary my-3"

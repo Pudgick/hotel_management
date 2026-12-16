@@ -1,14 +1,4 @@
 h1 Гости
-.table-responsive
-  table.table.table-striped
-    thead
-      tr
-        th Гость
-        th Email
-        th Телефон
-    tbody
-      - @guests.each do |guest|
-        tr
-          td = guest.name
-          td = guest.email
-          td = guest.phone
+- @guests.each do |g|
+  .panel = link_to "#{g.name} · #{g.email}", g
+= link_to "Добавить гостя", new_guest_path, class: "btn btn-primary my-3"

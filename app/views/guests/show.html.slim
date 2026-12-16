@@ -1,0 +1,7 @@
+h1 = @guest.name
+p #{@guest.email} · #{@guest.phone}
+- @guest.bookings.each do |b|
+  p = link_to "Бронь № #{b.id} · #{b.check_in}", b
+.d-flex.gap-3.align-items-center.my-3
+  = link_to "Изменить", edit_guest_path(@guest)
+  = button_to "Удалить", @guest, method: :delete, form: { data: { turbo_confirm: "Удалить запись?" } }

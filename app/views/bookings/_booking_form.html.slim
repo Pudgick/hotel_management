@@ -1,2 +1,8 @@
-= form_with model: Booking.new do |f|
-  = f.submit "Забронировать", disabled: true
+= form_with model: @booking, class: "panel editor" do |f|
+  = render "shared/errors", record: @booking
+  = f.label :guest_id, "Гость"
+  = f.collection_select :guest_id, Guest.order(:name), :id, :name, include_blank: "Выберите гостя"
+  = render "bookings/stay", f: f
+  = f.label :status, "Статус"
+  = f.select :status, [["Ожидает", "pending"], ["Подтверждено", "confirmed"]]
+  = f.submit "Сохранить"

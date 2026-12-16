@@ -10,6 +10,14 @@ class Booking < ApplicationRecord
     where("check_in < ? AND check_out > ?", departure, arrival)
   }
 
+  def nights
+    (check_out - check_in).to_i
+  end
+
+  def total
+    room.price_per_night * nights
+  end
+
   private
 
   def default_status
