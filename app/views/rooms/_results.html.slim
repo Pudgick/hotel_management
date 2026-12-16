@@ -1,0 +1,7 @@
+= turbo_frame_tag "rooms" do
+  - if @error
+    p.alert.alert-warning = @error
+  - elsif @rooms.empty?
+    p Номеров по этим условиям нет.
+  .row.g-4
+    = render partial: "room_card", collection: @rooms, as: :room

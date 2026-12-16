@@ -3,7 +3,20 @@ class RoomsController < ApplicationController
   before_action :set_room, only: %i[show edit update destroy]
 
   def index
+    load_rooms
+    respond_to do |format|
+      format.html { render partial: "results" if turbo_frame_request? }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace("rooms", partial: "rooms/results")
+      end
+    end
+  end
+
+  def load_rooms
     @rooms = Room.order(:number)
+    @rooms = @rooms.with_attached_photos
+    @rooms = @rooms.where(price_per_night: params[:min_price].to_d..) if params[:min_price].present?
+    @rooms = @rooms.where(price_per_night: ..params[:max_price].to_d) if params[:max_price].present?
     @rooms = @rooms.where(room_type: params[:room_type]) if params[:room_type].present?
     @rooms = @rooms.where(capacity: params[:capacity].to_i..) if params[:capacity].present?
     if params[:check_in].present? || params[:check_out].present?
@@ -16,6 +29,8 @@ class RoomsController < ApplicationController
     @rooms = Room.none
     @error = "Укажите обе даты. Выезд должен быть позже заезда."
   end
+
+  private :load_rooms
 
   def show; end
   def edit; end

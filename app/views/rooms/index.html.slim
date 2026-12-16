@@ -1,5 +1,5 @@
 h1 Номера
-= form_with url: rooms_path, method: :get, class: "panel row g-2 align-items-end mx-0" do |f|
+= form_with url: rooms_path, method: :get, data: { turbo_frame: "rooms", turbo_stream: true }, class: "panel row g-2 align-items-end mx-0" do |f|
   .col-md
     = f.label :room_type, "Тип номера"
     = f.select :room_type, Room.distinct.pluck(:room_type), include_blank: "Все", selected: params[:room_type]
@@ -12,13 +12,14 @@ h1 Номера
   .col-md
     = f.label :check_out, "Выезд"
     = f.date_field :check_out, value: params[:check_out]
+  .col-md
+    = f.label :min_price, "Цена от"
+    = f.number_field :min_price, min: 0, step: 0.01, value: params[:min_price]
+  .col-md
+    = f.label :max_price, "Цена до"
+    = f.number_field :max_price, min: 0, step: 0.01, value: params[:max_price]
   .col-md-auto
     = f.submit "Найти"
-- if @error
-  p.alert.alert-warning = @error
-- elsif @rooms.empty?
-  p Номеров по этим условиям нет.
-.row.g-4
-  = render partial: "room_card", collection: @rooms, as: :room
+= render "results"
 - if current_user.admin?
   = link_to "Добавить номер", new_room_path, class: "btn btn-primary my-3"
