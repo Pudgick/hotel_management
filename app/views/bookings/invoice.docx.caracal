@@ -1,0 +1,11 @@
+b = @booking
+docx.font name: "Arial"
+docx.p "ОТЕЛЬ «СЕВЕР»"
+docx.h1 "Счёт № #{b.id} от #{Date.current.strftime('%d.%m.%Y')}", color: "000000"
+docx.p "Плательщик: #{b.guest.name}"
+docx.p "Период проживания: #{b.check_in.strftime('%d.%m.%Y')} — #{b.check_out.strftime('%d.%m.%Y')}"
+docx.table [
+  ["Услуга", "Ночей", "Цена за ночь", "Сумма"],
+  ["Проживание, № #{b.room.number}", b.nights.to_s, money(b.room.price_per_night), money(b.total)]
+]
+docx.p "Итого к оплате: #{money(b.total)}"

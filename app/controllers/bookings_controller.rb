@@ -1,6 +1,6 @@
 class BookingsController < ApplicationController
-  before_action :admin_only, except: %i[index show]
-  before_action :set_booking, only: %i[show edit update destroy]
+  before_action :admin_only, except: %i[index show invoice confirmation]
+  before_action :set_booking, only: %i[show edit update destroy invoice confirmation]
 
   def index
     @bookings = visible_bookings.includes(:guest, :room).order(:id)
@@ -51,6 +51,14 @@ class BookingsController < ApplicationController
   def occupancy
     @counts = Room.left_joins(:bookings).group(:number).order(:number).count("bookings.id")
     response.headers["Content-Disposition"] = 'attachment; filename="occupancy.xlsx"'
+  end
+
+  def confirmation
+    response.headers["Content-Disposition"] = "attachment; filename=confirmation-#{@booking.id}.docx"
+  end
+
+  def invoice
+    response.headers["Content-Disposition"] = "attachment; filename=invoice-#{@booking.id}.docx"
   end
 
   private

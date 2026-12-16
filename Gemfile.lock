@@ -87,6 +87,13 @@ GEM
     bootstrap (5.3.8)
       popper_js (>= 2.11.8, < 3)
     builder (3.3.0)
+    caracal (1.6.0)
+      nokogiri (>= 1.16.2, < 2.0)
+      rubyzip (>= 1.1.6, < 4.0)
+      tilt (>= 1.4)
+    caracal-rails (1.0.3)
+      caracal (~> 1.0)
+      rails (>= 6.0)
     caxlsx (4.5.0)
       htmlentities (~> 4.3, >= 4.3.4)
       marcel (~> 1.0)
@@ -303,6 +310,7 @@ PLATFORMS
 
 DEPENDENCIES
   bootstrap (~> 5.3)
+  caracal-rails
   caxlsx_rails
   dartsass-sprockets
   devise (~> 4.9)

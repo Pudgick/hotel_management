@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")/.."
+if command -v rbenv >/dev/null; then
+  eval "$(rbenv init - bash)"
+fi
+mkdir -p log tmp/pids storage
+bundle check || bundle install
+bin/rails db:prepare
+exec bin/rails server -b 127.0.0.1

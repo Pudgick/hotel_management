@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+url=$(git remote get-url origin)
+url=${url%.git}
+case "$url" in
+  git@github.com:*) url="https://github.com/${url#git@github.com:}" ;;
+  https://github.com/*) ;;
+  *) echo "Нужен origin на github.com"; exit 1 ;;
+esac
+git log --reverse --format='%H %s' main | while read -r sha title; do
+  printf '%s\n%s/commit/%s\n\n' "$title" "$url" "$sha"
+done

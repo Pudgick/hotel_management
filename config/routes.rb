@@ -5,6 +5,10 @@ Rails.application.routes.draw do
   resources :rooms
   resources :guests
   resources :bookings do
+    member do
+      get :confirmation, defaults: { format: :docx }
+      get :invoice, defaults: { format: :docx }
+    end
     collection do
       get :report, defaults: { format: :xlsx }
       get :occupancy, defaults: { format: :xlsx }
