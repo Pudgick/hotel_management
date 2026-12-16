@@ -1,0 +1,9 @@
+.stay
+  = f.label :room_id, "Номер"
+  - options = Room.order(:number).map { |r| ["№ #{r.number} · #{r.room_type} · #{room_price(r)}", r.id, { "data-price" => r.price_per_night }] }
+  = f.select :room_id, options, include_blank: "Выберите номер"
+  = f.label :check_in, "Заезд"
+  = f.date_field :check_in, class: "arrival"
+  = f.label :check_out, "Выезд"
+  = f.date_field :check_out, class: "departure"
+  output.d-block.my-3

@@ -1,0 +1,4 @@
+h1 Гости
+- @guests.each do |g|
+  .panel = link_to "#{g.name} · #{g.email}", g
+= link_to "Добавить гостя", new_guest_path, class: "btn btn-primary my-3"

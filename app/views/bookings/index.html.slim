@@ -1,0 +1,6 @@
+h1 Бронирования
+- @bookings.each do |b|
+  .panel
+    = link_to "№ #{b.id} · #{b.guest.name} · Номер #{b.room.number}", b
+    div #{b.check_in} — #{b.check_out} · #{money(b.total)}
+= link_to "Добавить бронирование", new_booking_path, class: "btn btn-primary my-3"

@@ -1,0 +1,11 @@
+= form_with model: @room, class: "panel editor" do |f|
+  = render "shared/errors", record: @room
+  = f.label :number, "Номер"
+  = f.text_field :number
+  = f.label :room_type, "Тип"
+  = f.text_field :room_type
+  = f.label :price_per_night, "Цена за ночь, ₽"
+  = f.number_field :price_per_night, step: 0.01
+  = f.label :capacity, "Вместимость"
+  = f.number_field :capacity
+  = f.submit "Сохранить"
