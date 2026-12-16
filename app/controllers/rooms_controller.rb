@@ -1,8 +1,20 @@
 class RoomsController < ApplicationController
+  before_action :admin_only, except: %i[index show]
   before_action :set_room, only: %i[show edit update destroy]
 
   def index
     @rooms = Room.order(:number)
+    @rooms = @rooms.where(room_type: params[:room_type]) if params[:room_type].present?
+    @rooms = @rooms.where(capacity: params[:capacity].to_i..) if params[:capacity].present?
+    if params[:check_in].present? || params[:check_out].present?
+      arrival = Date.iso8601(params[:check_in].to_s)
+      departure = Date.iso8601(params[:check_out].to_s)
+      raise Date::Error unless arrival < departure
+      @rooms = @rooms.where.not(id: Booking.overlapping(arrival, departure).select(:room_id))
+    end
+  rescue Date::Error
+    @rooms = Room.none
+    @error = "Укажите обе даты. Выезд должен быть позже заезда."
   end
 
   def show; end

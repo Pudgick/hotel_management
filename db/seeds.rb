@@ -14,3 +14,15 @@ end
     b.assign_attributes(check_in: Date.current + 1, check_out: Date.current + 4, status: "confirmed")
   end
 end
+
+if Rails.env.development?
+  ["admin@example.com", *guests.map(&:email)].each_with_index do |email, i|
+    user = User.find_or_initialize_by(email: email)
+    if user.new_record?
+      password = ENV.fetch("DEMO_PASSWORD") { SecureRandom.hex(9) }
+      user.update!(password: password, role: i.zero? ? "admin" : "guest")
+      puts "#{email} — #{password}" unless ENV["DEMO_PASSWORD"]
+    end
+    guests[i-1].update!(user: user) unless i.zero?
+  end
+end

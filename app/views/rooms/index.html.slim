@@ -1,4 +1,24 @@
 h1 Номера
+= form_with url: rooms_path, method: :get, class: "panel row g-2 align-items-end mx-0" do |f|
+  .col-md
+    = f.label :room_type, "Тип номера"
+    = f.select :room_type, Room.distinct.pluck(:room_type), include_blank: "Все", selected: params[:room_type]
+  .col-md
+    = f.label :capacity, "Гостей"
+    = f.number_field :capacity, value: params[:capacity], min: 1
+  .col-md
+    = f.label :check_in, "Заезд"
+    = f.date_field :check_in, value: params[:check_in]
+  .col-md
+    = f.label :check_out, "Выезд"
+    = f.date_field :check_out, value: params[:check_out]
+  .col-md-auto
+    = f.submit "Найти"
+- if @error
+  p.alert.alert-warning = @error
+- elsif @rooms.empty?
+  p Номеров по этим условиям нет.
 .row.g-4
   = render partial: "room_card", collection: @rooms, as: :room
-= link_to "Добавить номер", new_room_path, class: "btn btn-primary my-3"
+- if current_user.admin?
+  = link_to "Добавить номер", new_room_path, class: "btn btn-primary my-3"
